@@ -1,5 +1,5 @@
-import { DATABASE_URL } from '../config/env';
-import { prisma } from '../lib';
+import { DATABASE_URL } from '../config/env.js';
+import { prisma } from '../lib/index.js';
 
 export const connectToDB = async () => {
   try {

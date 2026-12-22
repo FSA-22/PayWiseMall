@@ -1,4 +1,4 @@
-import app from './app';
+import app from './app.js';
 import { Server } from 'http';
 import process from 'process';
 import { NODE_ENV, PORT } from './config/env.js';

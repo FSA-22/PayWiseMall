@@ -1,4 +1,4 @@
-# Pay Wise Mall — Repository Instructions
+# PayWise Mall — Repository Instructions
 
 These instructions apply to the entire repository. More specific `AGENTS.md` files may add subsystem rules but must not contradict this file.
 
