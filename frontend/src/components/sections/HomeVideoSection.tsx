@@ -49,7 +49,7 @@ export const HomeVideoSection = () => {
                 showcase your products to a broader audience? Look no further!
               </p>
               <p>
-                Paywise Mall is not just a shopping destination; it's a thriving
+              Paywise Mall is not just a shopping destination; it&apos;s a thriving
                 marketplace where vendors flourish and dreams come to life.
               </p>
             </figcaption>

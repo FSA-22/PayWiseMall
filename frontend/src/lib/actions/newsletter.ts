@@ -33,7 +33,7 @@ export async function subscribeToNewsletter(
     await new Promise((res) => setTimeout(res, 800));
 
     return { success: true };
-  } catch (error) {
+  } catch {
     return {
       error: 'Something went wrong. Try again.',
     };

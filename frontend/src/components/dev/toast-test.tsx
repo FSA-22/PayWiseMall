@@ -6,7 +6,11 @@ export default function ToastTest() {
   const fakeRequest = () =>
     new Promise((resolve, reject) => {
       setTimeout(() => {
-        Math.random() > 0.5 ? resolve('ok') : reject('fail');
+        if (Math.random() > 0.5) {
+          resolve('ok');
+        } else {
+          reject('fail');
+        }
       }, 2000);
     });
 

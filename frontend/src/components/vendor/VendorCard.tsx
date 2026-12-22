@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { Heart, Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -15,38 +15,73 @@ type vendorCarProps = {
   vendor: Vendor;
 };
 
+const FAVORITES_KEY = 'favorites';
+const FAVORITES_CHANGE_EVENT = 'paywise:favorites-change';
+
+function readFavoriteIds(): string[] {
+  if (typeof window === 'undefined') return [];
+
+  try {
+    const stored = window.localStorage.getItem(FAVORITES_KEY);
+    if (!stored) return [];
+
+    const favorites: unknown = JSON.parse(stored);
+    return Array.isArray(favorites)
+      ? favorites.filter((favorite): favorite is string => typeof favorite === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function subscribeToFavorites(onStoreChange: () => void) {
+  if (typeof window === 'undefined') return () => {};
+
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === FAVORITES_KEY || event.key === null) onStoreChange();
+  };
+
+  window.addEventListener('storage', onStorage);
+  window.addEventListener(FAVORITES_CHANGE_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener(FAVORITES_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getServerFavoriteSnapshot() {
+  return false;
+}
+
 export const VendorCard = ({ vendor }: vendorCarProps) => {
   const availabilityColor = getAvailabilityColor(vendor.availableProducts);
   const availabilityTextColor = getAvailabilityTextColor(
     vendor.availableProducts,
   );
 
-  const [isFavorite, setIsFavorite] = useState(false);
-
-  // Load favorites from localStorage
-  useEffect(() => {
-    const stored = localStorage.getItem('favorites');
-    if (!stored) return;
-
-    const favorites = JSON.parse(stored);
-    setIsFavorite(favorites.includes(vendor.id));
-  }, [vendor.id]);
+  const getFavoriteSnapshot = useCallback(
+    () => readFavoriteIds().includes(vendor.id),
+    [vendor.id],
+  );
+  const isFavorite = useSyncExternalStore(
+    subscribeToFavorites,
+    getFavoriteSnapshot,
+    getServerFavoriteSnapshot,
+  );
 
   const handleFavoriteToggle = () => {
-    const stored = localStorage.getItem('favorites');
-    const favorites: string[] = stored ? JSON.parse(stored) : [];
+    const favorites = readFavoriteIds();
+    const updatedFavorites = favorites.includes(vendor.id)
+      ? favorites.filter((id) => id !== vendor.id)
+      : [...favorites, vendor.id];
 
-    let updatedFavorites;
-
-    if (favorites.includes(vendor.id)) {
-      updatedFavorites = favorites.filter((id) => id !== vendor.id);
-      setIsFavorite(false);
-    } else {
-      updatedFavorites = [...favorites, vendor.id];
-      setIsFavorite(true);
+    try {
+      window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(updatedFavorites));
+      window.dispatchEvent(new Event(FAVORITES_CHANGE_EVENT));
+    } catch {
+      // Keep the current snapshot if storage is unavailable.
     }
-
-    localStorage.setItem('favorites', JSON.stringify(updatedFavorites));
   };
 
   return (
