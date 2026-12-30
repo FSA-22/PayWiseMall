@@ -35,7 +35,7 @@ export const HomeHero = () => {
             variant="secondary"
             // colorScheme="brand"
             fitContent
-            className="mx-auto text-white rounded-xl px-5 py-3.5 text-base lg:mx-0"
+            className="mx-auto text-card rounded-xl px-5 py-3.5 text-base lg:mx-0"
             rightIcon={
               <Image
                 height={14}
@@ -46,11 +46,12 @@ export const HomeHero = () => {
               />
             }
           >
-            Begin Shopping Experience
+            <span className="sm:hidden">Begin Shopping</span>
+            <span className="max-sm:hidden"> Begin Shopping Experience</span>
           </Button>
         </div>
 
-        <div className="home-hero-1-image-rapper">
+        <div className="home-hero-1-image-rapper  pt-40">
           <HeroImage
             src="/images/home/shopping-man.webp"
             alt="Man carrying colorful shopping bags"
@@ -94,7 +95,7 @@ export const HomeHero = () => {
             variant="secondary"
             colorScheme="brand"
             fitContent
-            className="mx-auto text-white rounded-xl px-5 py-3.5 text-base lg:mx-0"
+            className="mx-auto text-card rounded-xl px-5 py-3.5 text-base lg:mx-0"
             rightIcon={
               <Image
                 height={14}

@@ -7,14 +7,14 @@ export const SearchInput = () => {
       action="/products"
       method="get"
       role="search"
-      className="flex w-full max-w-full items-center gap-2 rounded-lg border border-input bg-card px-3 py-1.5 shadow-sm"
+      className="flex w-full max-w-full items-center gap-2 rounded-lg bg-card px-3 py-1.5"
     >
       <input
         type="search"
         name="search"
         aria-label="Search sample products"
-        placeholder="Search products..."
-        className="min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
+        placeholder="Search for anything"
+        className="min-w-10 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted outline-none"
       />
       <Button
         type="submit"
@@ -23,9 +23,9 @@ export const SearchInput = () => {
         size="sm"
         iconOnly
         aria-label="Search products"
-        className="size-8 min-h-8 shrink-0 p-0"
+        className="size-8 text-muted min-h-8 shrink-0 p-0"
       >
-        <SearchIcon aria-hidden="true" className="size-4" />
+        <SearchIcon aria-hidden="true" className="size-6" />
       </Button>
     </form>
   );

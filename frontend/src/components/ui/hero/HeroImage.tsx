@@ -21,7 +21,7 @@ export const HeroImage = ({
   return (
     <div
       className={cn(
-        'relative mx-auto flex w-full max-w-full items-center justify-center sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl',
+        'relative mx-auto flex w-full max-w-full items-center justify-center sm:max-w-lg md:max-w-xlg lg:max-w-2xl xl:max-w-3xl',
         rounded && 'rounded-2xl',
         className,
       )}
