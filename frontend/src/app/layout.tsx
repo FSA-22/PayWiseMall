@@ -2,23 +2,25 @@ import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
+import { siteUrl } from '@/lib/site';
 import { Toaster } from 'sonner';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-mono',
+  variable: '--font-jetbrains-mono',
   subsets: ['latin'],
   display: 'swap',
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: {
-    default: 'PayWiseMall',
-    template: '%s | PayWiseMall',
+    default: 'PayWise Mall',
+    template: '%s | PayWise Mall',
   },
   description:
-    'PayWise Mall is a full-stack E-commerce and semi-fin-tech platform that enables businesses to advertise, sell, manage inventory, track sales, customers, and analytics through a modern dashboard.',
+    'PayWise Mall is an online marketplace connecting customers with participating vendors and supporting savings towards selected products.',
 };
 
 export default function RootLayout({

@@ -7,27 +7,25 @@ const Footer = () => {
   return (
     <footer className="bg-primary-5 text-white">
       <div className="max-w-7xl mx-auto px-6 py-12">
-        {/* Top Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Logo */}
-          <Link href={'/'} className="max-w-fit">
+        <div className="grid grid-cols-3 gap-x-2 gap-y-8 md:grid-cols-4 md:gap-10">
+          <Link
+            href="/"
+            className="order-2 col-span-1 flex max-w-fit items-center md:order-1"
+          >
             <Image
-              src={'/icons/logo-2.svg'}
-              alt="App Logo"
-              height={100}
-              width={100}
-              className="h-auto w-auto max-sm:w-16 max-sm:h-16"
-              loading="eager"
+              src="/icons/logo-2.svg"
+              alt="PayWise Mall"
+              height={72}
+              width={142}
+              className="h-auto w-28 sm:w-36"
             />
           </Link>
-          {/* Quick Links */}
-          <nav className="lg:col-span-2">
+          <nav className="order-1 col-span-3 md:order-2 md:col-span-2">
             <h3 className="text-lg font-semibold sub-title-text space-y-2">
               Quick Links
             </h3>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
-              {/* Column 1 */}
+            <div className="grid grid-cols-3 gap-3 text-sm sm:gap-6">
               <ul className="space-y-2 desc-text text-xs">
                 <li>
                   <Link href="/" className="hover:underline">
@@ -51,15 +49,17 @@ const Footer = () => {
                 </li>
               </ul>
 
-              {/* Column 2 */}
               <ul className="space-y-2 desc-text text-xs">
                 <li>
-                  <Link href="/vendor" className="hover:underline">
+                  <Link
+                    href="/#vendor-registration-status"
+                    className="hover:underline"
+                  >
                     Become a Vendor
                   </Link>
                 </li>
                 <li>
-                  <Link href="/faqs" className="hover:underline">
+                  <Link href="/#faq-heading" className="hover:underline">
                     FAQs
                   </Link>
                 </li>
@@ -75,7 +75,6 @@ const Footer = () => {
                 </li>
               </ul>
 
-              {/* Column 3 */}
               <ul className="space-y-2 desc-text text-xs">
                 <li>
                   <Link href="/contact" className="hover:underline">
@@ -96,77 +95,49 @@ const Footer = () => {
             </div>
           </nav>
 
-          {/* Social + App */}
-          <div className="space-y-2">
+          <div className="order-3 col-span-2 space-y-2 md:col-span-1">
             <h3 className="text-lg font-semibold sub-title-text">
               Connect With Us
             </h3>
 
-            {/* Social Icons */}
-            <div className="flex space-x-3 mb-6">
-              <Link href="#" aria-label="Facebook">
-                <Image
-                  src={'/icons/facebook.svg'}
-                  height={18}
-                  width={18}
-                  alt="Facebook Icon"
-                />
-              </Link>
-              <Link href="#" aria-label="Instagram">
-                <Image
-                  src={'/icons/instagram-fill.svg'}
-                  height={18}
-                  width={18}
-                  alt="Facebook Icon"
-                />
-              </Link>
-              <Link href="#" aria-label="Twitter/X">
-                <Image
-                  src={'/icons/x-line.svg'}
-                  height={18}
-                  width={18}
-                  alt="Facebook Icon"
-                />
-              </Link>
-              <Link href="#" aria-label="LinkedIn">
-                <Image
-                  src={'/icons/linkedin.svg'}
-                  height={18}
-                  width={18}
-                  alt="Facebook Icon"
-                  className="h-auto w-auto"
-                />
-              </Link>
+            <div className="mb-6 flex items-center gap-3" aria-hidden="true">
+              <Image src="/icons/facebook.svg" height={28} width={28} alt="" />
+              <Image
+                src="/icons/instagram-fill.svg"
+                height={28}
+                width={28}
+                alt=""
+              />
+              <Image src="/icons/x-line.svg" height={28} width={28} alt="" />
+              <Image src="/icons/linkedin.svg" height={28} width={28} alt="" />
             </div>
+            <p className="mb-6 text-xs text-white/80">
+              Social links are not available yet.
+            </p>
 
-            {/* App Download */}
             <div className="space-y-2">
-              <p className=" font-medium">Get the App</p>
-              <div className="flex space-x-3">
-                <Link href="#">
-                  <Image
-                    src="/icons/apple-store.svg"
-                    alt="Download on App Store"
-                    width={20}
-                    height={20}
-                    className="h-auto w-auto"
-                  />
-                </Link>
-                <Link href="#">
-                  <Image
-                    src="/icons/play-store.svg"
-                    alt="Get it on Google Play"
-                    width={20}
-                    height={20}
-                    className="h-auto w-auto"
-                  />
-                </Link>
+              <p className="font-medium">Get the App</p>
+              <div className="flex items-center gap-3" aria-hidden="true">
+                <Image
+                  src="/icons/apple-store.svg"
+                  alt=""
+                  width={28}
+                  height={28}
+                />
+                <Image
+                  src="/icons/play-store.svg"
+                  alt=""
+                  width={28}
+                  height={28}
+                />
               </div>
+              <p className="text-xs text-white/80">
+                App links are not available yet.
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Bottom Section */}
         <div className="border-t border-primary-1 pt-4 mt-4 text-center desc-text text-sm text-gray-300">
           &copy; {year} PayWise Mall. All rights reserved.
         </div>

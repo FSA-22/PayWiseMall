@@ -5,9 +5,12 @@ const HomeAboutUs = () => {
   return (
     <section
       className="w-full flex flex-col bg-white items-center  space-y-2 sm:space-y-4 lg:space-y-0 xl:space-y-6 mx-auto"
-      aria-labelledby="home-about-us"
+      aria-labelledby="home-about-us-heading"
     >
-      <h2 className="sub-title-text" aria-labelledby="home-about-us-heading">
+      <h2
+        id="home-about-us-heading"
+        className="text-2xl font-bold sm:text-display-sm"
+      >
         About Us
       </h2>
       <div className="w-full flex flex-col-reverse items-center mx-auto gap-8 lg:flex-row xl:flex-row xl:justify-between">
@@ -24,7 +27,10 @@ const HomeAboutUs = () => {
           }}
         />
         <div>
-          <HeroImage src="/images/home-about-us.svg" alt="About Us Image" />
+          <HeroImage
+            src="/images/home-about-us.svg"
+            alt="Illustration of a shopping bag, discount tag, coins, and gift"
+          />
         </div>
       </div>
     </section>

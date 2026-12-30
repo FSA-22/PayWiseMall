@@ -1,16 +1,25 @@
 import { navItems } from '@/constants';
 import { NavLink } from './TopNavbar';
+import type { MouseEventHandler } from 'react';
 
-export const NavLinksGroup = ({ vertical = false }: { vertical?: boolean }) => {
+type NavLinksGroupProps = {
+  vertical?: boolean;
+  onNavigate?: MouseEventHandler<HTMLAnchorElement>;
+};
+
+export const NavLinksGroup = ({
+  vertical = false,
+  onNavigate,
+}: NavLinksGroupProps) => {
   return (
-    <li
-      className={`flex ${vertical ? 'flex-col gap-4' : 'items-center gap-6'}`}
-    >
+    <>
       {navItems.map(({ href, name }) => (
-        <NavLink key={href} href={href}>
-          {name}
-        </NavLink>
+        <li key={href} className="list-none">
+          <NavLink href={href} onClick={onNavigate} vertical={vertical}>
+            {name}
+          </NavLink>
+        </li>
       ))}
-    </li>
+    </>
   );
 };

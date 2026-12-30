@@ -9,14 +9,13 @@ export function TestimonialSection() {
   return (
     <section aria-labelledby="testimonials-heading" className="w-full mx-auto">
       <div className="container w-full mx-auto px-4">
-        {/* Heading */}
         <div className="max-w-2xl mx-auto text-center mb-12">
-          <h2 id="testimonials-heading" className="sub-title-text">
-            What do People say
+          <h2
+            id="testimonials-heading"
+            className="text-2xl font-bold sm:text-display-sm"
+          >
+            What do People Say?
           </h2>
-          <p className="mt-3 text-gray-600 text-sm md:text-base">
-            Trusted by vendors and businesses growing with Paywise Mall
-          </p>
         </div>
 
         {/* MOBILE: stacked */}

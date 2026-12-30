@@ -1,6 +1,6 @@
-// components/ui/hero/hero-image.tsx
 
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 interface HeroImageProps {
   src: string;
@@ -8,35 +8,33 @@ interface HeroImageProps {
   priority?: boolean;
   overlay?: boolean;
   rounded?: boolean;
+  className?: string;
 }
 
 export const HeroImage = ({
   src,
   alt,
-  priority = true,
+  // priority = false,
   rounded = true,
+  className,
 }: HeroImageProps) => {
   return (
     <div
-      className={`
-        relative w-full mx-auto flex justify-center items-center
-        max-w-65 
-        sm:max-w-md 
-        md:max-w-lg 
-        lg:max-w-xl 
-        xl:max-w-2xl
-        ${rounded ? 'rounded-2xl' : ''}
-      `}
+      className={cn(
+        'relative mx-auto flex w-full max-w-full items-center justify-center sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl',
+        rounded && 'rounded-2xl',
+        className,
+      )}
     >
       <Image
         src={src}
         alt={alt}
         width={600}
         height={600}
-        priority={priority}
+        // priority={priority}
         className="
-          w-full h-auto 
-          object-contain 
+          w-full h-auto
+          object-contain
           select-none
         "
       />

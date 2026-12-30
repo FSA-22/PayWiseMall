@@ -1,14 +1,32 @@
 import { SearchIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export const SearchInput = () => {
   return (
-    <div className="flex items-center bg-white shadow border rounded-lg px-4 py-2 w-full max-w-full">
+    <form
+      action="/products"
+      method="get"
+      role="search"
+      className="flex w-full max-w-full items-center gap-2 rounded-lg border border-input bg-card px-3 py-1.5 shadow-sm"
+    >
       <input
-        type="text"
-        placeholder="Search anything..."
-        className="flex-1 outline-none text-sm text-primary-1 placeholder:text-gray-400"
+        type="search"
+        name="search"
+        aria-label="Search sample products"
+        placeholder="Search products..."
+        className="min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
       />
-      <SearchIcon className="text-gray-400" height={16} width={16} />
-    </div>
+      <Button
+        type="submit"
+        variant="ghost"
+        colorScheme="neutral"
+        size="sm"
+        iconOnly
+        aria-label="Search products"
+        className="size-8 min-h-8 shrink-0 p-0"
+      >
+        <SearchIcon aria-hidden="true" className="size-4" />
+      </Button>
+    </form>
   );
 };

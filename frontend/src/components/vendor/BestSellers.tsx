@@ -5,21 +5,21 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
+import { Button } from '@/components/ui/button';
 import { VendorCard } from './VendorCard';
-import Link from 'next/link';
 
 export const BestSellers = () => {
   return (
     <section
-      aria-labelledby="best-sellers-heading"
+      aria-labelledby="featured-vendors-heading"
       className="py-10 w-full mx-auto"
     >
       <div className="container mx-auto space-y-8 h-full sm:space-y-10 px-4">
         <h2
-          id="best-sellers-heading"
-          className="sub-title-text text-center w-full mx-auto"
+          id="featured-vendors-heading"
+          className="mx-auto w-full text-center text-2xl font-bold sm:text-display-sm"
         >
-          Best Sellers
+          Explore Our Vendors
         </h2>
 
         {/* MOBILE → MD: CAROUSEL */}
@@ -49,28 +49,26 @@ export const BestSellers = () => {
           </Carousel>
         </div>
 
-        {/* LG → XL: GRID */}
         <div
           className="
-hidden lg:flex
-    flex-wrap
-    justify-center
-    gap-6
+            hidden lg:grid lg:grid-cols-3 xl:grid-cols-5
+            gap-4
           "
         >
           {vendors.map((vendor) => (
-            <div
-              key={vendor.id}
-              className="w-[calc(33.333%-1.5rem)] xl:w-[calc(25%-1.5rem)]"
-            >
-              <VendorCard key={vendor.id} vendor={vendor} />
-            </div>
+            <VendorCard key={vendor.id} vendor={vendor} />
           ))}
         </div>
         <div className="w-full flex-center">
-          <Link href={'/products'} className="btn-tertiary mx-auto ">
-            View All
-          </Link>
+          <Button
+            href="/products"
+            variant="outline"
+            colorScheme="brand"
+            fitContent
+            className="mx-auto"
+          >
+            View Products
+          </Button>
         </div>
       </div>
     </section>

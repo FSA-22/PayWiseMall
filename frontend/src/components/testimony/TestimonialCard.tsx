@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 
 type Props = {
@@ -22,7 +20,7 @@ export function TestimonialCard({ testimonial }: Props) {
         {/* Decorative frame image */}
         <Image
           src="/images/testimonials/testimonial-frame.svg"
-          alt="Testimonial Frame"
+          alt=""
           fill
           sizes="(max-width: 640px) 100vw, 384px"
           className="object-contain pointer-events-none select-none"
@@ -34,7 +32,8 @@ export function TestimonialCard({ testimonial }: Props) {
           <Image
             src={'/images/testimonials/upper-quote.svg'}
             fill
-            alt="Upper Quote"
+            alt=""
+            aria-hidden="true"
           />
         </div>
         <div className="relative px-6 py-8 flex flex-col gap-4">
@@ -51,7 +50,7 @@ export function TestimonialCard({ testimonial }: Props) {
           </div>
 
           {/* Quote */}
-          <blockquote className="max-w-sm truncate mt-4 lg:mt-6 text-[10px] sm:text-xs leading-relaxed text-gray-700">
+          <blockquote className="max-w-sm mt-4 text-micro leading-relaxed text-gray-700 lg:mt-6 sm:text-xs">
             <p>{testimonial.message}</p>
           </blockquote>
 
@@ -60,7 +59,7 @@ export function TestimonialCard({ testimonial }: Props) {
             <p className="text-sm font-semibold text-gray-900">
               {testimonial.name}
             </p>
-            <p className="hidden sm:block text-[10px] text-gray-500">
+            <p className="hidden text-micro text-gray-500 sm:block">
               {testimonial.role}
             </p>
           </figcaption>
@@ -70,7 +69,8 @@ export function TestimonialCard({ testimonial }: Props) {
           <Image
             src={'/images/testimonials/down-quote.svg'}
             fill
-            alt="Down Quote"
+            alt=""
+            aria-hidden="true"
           />
         </div>
       </div>

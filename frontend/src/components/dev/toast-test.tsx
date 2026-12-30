@@ -1,6 +1,7 @@
 'use client';
 
 import { notify } from '@/lib/utils/toast';
+import { Button } from '@/components/ui/button';
 
 export default function ToastTest() {
   const fakeRequest = () =>
@@ -16,36 +17,37 @@ export default function ToastTest() {
 
   return (
     <div className="flex flex-wrap gap-3 p-6">
-      <button
-        className="btn-primary"
+      <Button
+        variant="primary"
         onClick={() => notify.success('Payment successful')}
       >
         Success Toast
-      </button>
+      </Button>
 
-      <button
-        className="btn-secondary"
+      <Button
+        variant="secondary"
+        colorScheme="accent"
         onClick={() => notify.error('Something went wrong')}
       >
         Error Toast
-      </button>
+      </Button>
 
-      <button
-        className="btn-tertiary"
+      <Button
+        variant="outline"
         onClick={() => notify.warning('Session expiring soon')}
       >
         Warning Toast
-      </button>
+      </Button>
 
-      <button
-        className="btn-primary"
+      <Button
+        variant="primary"
         onClick={() => notify.loading('Processing payment...')}
       >
         Loading Toast
-      </button>
+      </Button>
 
-      <button
-        className="btn-primary"
+      <Button
+        variant="primary"
         onClick={() =>
           notify.promise(fakeRequest(), {
             loading: 'Processing...',
@@ -55,7 +57,7 @@ export default function ToastTest() {
         }
       >
         Promise Toast (Random)
-      </button>
+      </Button>
     </div>
   );
 }

@@ -1,122 +1,63 @@
-'use client';
-
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-import { NewsletterFormValues, newsletterSchema } from '@/types/newsletter';
 const NewsletterSection = () => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<NewsletterFormValues>({
-    resolver: zodResolver(newsletterSchema),
-    mode: 'onSubmit',
-  });
-
-  const [serverState, setServerState] = useState<{
-    success?: boolean;
-    error?: string;
-  }>({});
-
-  const onSubmit = async (data: NewsletterFormValues) => {
-    console.log('data', data);
-
-    setServerState({});
-
-    try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        body: JSON.stringify(data),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-
-      const result = await res.json();
-
-      if (!res.ok) {
-        setServerState({ error: result.error || 'Something went wrong' });
-        return;
-      }
-
-      setServerState({ success: true });
-      reset();
-    } catch {
-      setServerState({ error: 'Network error. Please try again.' });
-    }
-  };
-
   return (
-    <section className="bg-primary-2 py-16 px-4">
-      <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-2xl sm:text-3xl font-semibold text-black">
-          Stay Updated
+    <section
+      className="bg-primary-4 px-4 py-16"
+      aria-labelledby="newsletter-heading"
+    >
+      <div className="mx-auto max-w-3xl text-center">
+        <h2
+          id="newsletter-heading"
+          className="text-2xl font-bold text-gray-900 sm:text-display-sm"
+        >
+          Subscribe to our Newsletter
         </h2>
 
-        <p className="w-full max-w-2xl mx-auto mt-3 text-sm sm:text-base text-black">
-          Stay connected with Paywise Mall by subscribing to our newsletter.{' '}
-          <br /> We regularly share updates on promotions, new product arrivals,
-          and exciting features.
+        <p className="mx-auto mt-3 w-full max-w-2xl text-sm text-gray-900 sm:text-base">
+          Stay connected with PayWise Mall by subscribing to our newsletter.
+          We regularly share updates on promotions, new product arrivals, and
+          exciting features.
         </p>
 
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          noValidate
-          className="mt-6 flex flex-col items-center gap-4"
+        <div
+          role="group"
+          aria-labelledby="newsletter-heading"
+          aria-describedby="newsletter-status"
+          className="mx-auto mt-6 flex w-full max-w-xl flex-col items-center gap-4"
         >
-          <div className="w-full max-w-md text-left space-y-2">
-            <Label htmlFor="email" className="sr-only text-primary-5">
+          <div className="w-full text-left">
+            <Label htmlFor="newsletter-email" className="sr-only text-primary-5">
               Email address
             </Label>
-
             <Input
-              id="email"
+              id="newsletter-email"
               type="email"
-              placeholder="Enter your email"
-              aria-invalid={!!errors.email || !!serverState.error}
-              aria-describedby="email-error"
-              className="input-style"
-              {...register('email')}
+              placeholder="Enter your email address"
+              disabled
+              className="input-style disabled:bg-white disabled:opacity-100"
             />
-
-            {/* Zod Validation Error */}
-            {errors.email && (
-              <p id="email-error" className="text-xs error-text shake-error">
-                {errors.email.message}
-              </p>
-            )}
-
-            {/* Server Error */}
-            {serverState.error && !errors.email && (
-              <p className="text-xs error-text">{serverState.error}</p>
-            )}
           </div>
-
           <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="btn-primary desc-text max-w-md"
+            type="button"
+            variant="primary"
+            disabled
+            fullWidth
+            className="desc-text max-w-xl disabled:opacity-100"
           >
-            {isSubmitting ? 'Subscribing...' : 'Subscribe'}
+            Subscribe
           </Button>
+        </div>
 
-          {serverState.success && (
-            <p
-              className="text-sm text-success"
-              role="status"
-              aria-live="polite"
-            >
-              Successfully subscribed!
-            </p>
-          )}
-        </form>
+        <p
+          id="newsletter-status"
+          className="mt-4 text-sm text-gray-900"
+          role="status"
+        >
+          Newsletter sign-up is not available yet.
+        </p>
       </div>
     </section>
   );

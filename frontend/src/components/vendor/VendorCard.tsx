@@ -2,13 +2,9 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import { Heart, Star } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import {
-  getAvailabilityColor,
-  getAvailabilityTextColor,
-} from '@/lib/utils/vendor';
-import { Card, CardContent } from '../ui/card';
+import { Heart } from 'lucide-react';
+import { Card, CardContent, CardMedia } from '../ui/card';
+import { Button } from '../ui/button';
 import { Vendor } from '@/types/vendor';
 
 type vendorCarProps = {
@@ -55,11 +51,6 @@ function getServerFavoriteSnapshot() {
 }
 
 export const VendorCard = ({ vendor }: vendorCarProps) => {
-  const availabilityColor = getAvailabilityColor(vendor.availableProducts);
-  const availabilityTextColor = getAvailabilityTextColor(
-    vendor.availableProducts,
-  );
-
   const getFavoriteSnapshot = useCallback(
     () => readFavoriteIds().includes(vendor.id),
     [vendor.id],
@@ -85,80 +76,46 @@ export const VendorCard = ({ vendor }: vendorCarProps) => {
   };
 
   return (
-    <article aria-label={vendor.name} className="w-full py-1">
-      <Card className="relative rounded-xl shadow-sm h-fit bg-gray-50">
-        {/* Trending Badge */}
-        {vendor.isTrending && (
-          <span className="absolute top-3 left-3 bg-tertiary-1 text-white text-xs px-2 py-1 rounded-sm uppercase">
-            Trending
-          </span>
-        )}
-
-        {/* Favorite Button */}
-        <button
-          aria-label="Toggle favorite"
-          onClick={handleFavoriteToggle}
-          className="absolute top-3 right-3 hover:cursor-pointer"
-        >
-          <Heart
-            className={`w-6 h-6 fill-current transition-colors duration-200 ${isFavorite ? 'text-red-500' : 'text-gray-400'}`}
-          />
-        </button>
-
-        <CardContent className="flex flex-col items-start gap-3 pt-6">
-          {/* Logo */}
-          <div className="w-full flex justify-center h-32">
+    <article aria-label={`${vendor.name} storefront`} className="w-full py-1">
+      <Card className="relative h-full rounded-lg bg-muted">
+        <CardContent className="flex h-full flex-col gap-5 p-5">
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              variant="ghost"
+              colorScheme="neutral"
+              size="sm"
+              iconOnly
+              aria-label={
+                isFavorite
+                  ? `Remove ${vendor.name} from favorites`
+                  : `Add ${vendor.name} to favorites`
+              }
+              aria-pressed={isFavorite}
+              onClick={handleFavoriteToggle}
+              className="rounded-full p-1 text-gray-500 hover:text-accent-400"
+            >
+              <Heart
+                aria-hidden="true"
+                className={`h-6 w-6 fill-current transition-colors duration-200 ${isFavorite ? 'text-accent-400' : 'text-gray-400'}`}
+              />
+            </Button>
+          </div>
+          <CardMedia
+            objectFit="contain"
+            className="flex h-32 w-full items-center justify-center"
+          >
             <Image
               src={vendor.logo}
               alt={`${vendor.name} logo`}
               width={200}
               height={200}
-              className="object-contain"
+              className="h-full w-full object-contain"
             />
-          </div>
-
-          <div>
-            <p className="text-xs text-muted-foreground">
-              MEMBER SINCE {vendor.memberSince}
-            </p>
-
-            <h3 className="font-semibold text-lg">{vendor.name}</h3>
-
-            <div className="flex items-center gap-2 text-sm">
-              <span>{vendor.reviewsCount} reviews</span>
-              <div className="flex-center">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className={cn(
-                      'w-4 h-4',
-                      i < Math.round(vendor.rating)
-                        ? 'fill-secondary-1 text-secondary-1'
-                        : 'text-gray-300',
-                    )}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Availability Bar */}
-          <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-            <div
-              className={cn('h-full', availabilityColor)}
-              style={{
-                width: `${Math.min(vendor.availableProducts, 100)}%`,
-              }}
-            />
-          </div>
-
-          {/* Footer Stats */}
-          <div className="flex justify-between w-full text-sm">
-            <span>{vendor.itemsSold.toLocaleString()} Items Sold</span>
-            <span className={availabilityTextColor}>
-              {vendor.availableProducts} Available
-            </span>
-          </div>
+          </CardMedia>
+          <h3 className="text-center text-lg font-semibold text-gray-900">
+            {vendor.name}
+          </h3>
         </CardContent>
       </Card>
     </article>

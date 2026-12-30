@@ -9,26 +9,26 @@ export const faqs = [
   {
     question: 'What is Paywise Mall?',
     answer:
-      'Paywise Mall is a digital commerce platform that enables seamless buying, selling, and financial transactions across multiple vendors.',
+      'PayWise Mall is an online marketplace connecting customers with participating vendors through digital storefronts.',
   },
   {
-    question: 'How do I create multiple accounts?',
+    question: 'How does the Paywise Mall savings plan work?',
     answer:
-      'Click on the signup button, verify your email with OTP, and complete your onboarding process to access your dashboard.',
+      'Customers can save towards products they choose. Available options and terms will be provided when the savings experience is available.',
   },
   {
-    question: 'How do I create an account?',
+    question: 'How do I become a vendor on Paywise Mall?',
     answer:
-      'Click on the signup button, verify your email with OTP, and complete your onboarding process to access your dashboard.',
+      'Vendors can create digital storefronts to reach online customers. A physical shop is not required to sell on PayWise Mall.',
   },
   {
-    question: 'Is my payment information secure?',
+    question: 'Are there any fees for using the Paywise Mall platform?',
     answer:
-      'Yes. We use industry-standard encryption and secure payment gateways to ensure your transactions are protected.',
+      'Vendor plans are Basic, Premium, and Platinum. Pricing and plan entitlements have not been published yet.',
   },
   {
-    question: 'Can I manage multiple stores?',
+    question: "Can I modify my savings plan once it's set up?",
     answer:
-      'Absolutely. Paywise Mall allows you to manage multiple workspaces and stores from a single dashboard.',
+      'Rules for changing a savings plan depend on the available savings options and will be provided when those options are available.',
   },
 ];

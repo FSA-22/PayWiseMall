@@ -1,90 +1,114 @@
-import Image from 'next/image';
-import { Button } from '../ui/button';
-import { HeroImage } from '../ui/hero/HeroImage';
-import { HeroText } from '../ui/hero/HeroText';
+import Image from "next/image";
+import { HeroImage } from "../ui/hero/HeroImage";
+import { HeroText } from "../ui/hero/HeroText";
+import { Button } from "../ui/button";
 
 export const HomeHero = () => {
   return (
-    <section className="hero-rapper">
-      {/* FIRST HERO */}
-      <div className="hero-1">
-        {/* TEXT */}
-        <div className="home-hero-content-rapper">
+    <div className="hero-rapper">
+      <section
+        className="hero-1 space-y-12 pt-17 md:space-y-0 lg:space-y-0 lg:pt-12"
+        aria-labelledby="home-hero-heading"
+      >
+        <div className="home-hero-content-rapper space-y-6">
           <HeroText
             align="center"
+            headingId="home-hero-heading"
             title={[
-              { text: 'Shop Smarter,', className: 'text-white' },
-              { text: 'Live Better', className: 'text-secondary-2' },
+              { text: "Shop Smarter,", className: "text-white" },
+              { text: "Live Better", className: "text-secondary-2" },
             ]}
             body={[
               {
-                text: 'Browse through an extensive range of products meticulously selected to cater for your every need.',
-                className: 'text-white max-md:px-6',
+                text: "Browse through an extensive range of products meticulously selected to cater for your every need.",
+                className: "text-white max-md:px-6",
               },
               {
-                text: "From version-forward apparel to cutting-edge electronics, we've got it all.",
-                className: 'text-white max-md:px-6',
+                text: "From fashion-forward apparel to cutting-edge electronics, we've got it all.",
+                className: "text-white max-md:px-6",
               },
             ]}
           />
 
-          <Button className="btn-secondary flex items-center gap-2 w-fit mx-auto lg:mx-0 py-5 px-5 rounded-xl">
+          <Button
+            href="/products"
+            variant="secondary"
+            // colorScheme="brand"
+            fitContent
+            className="mx-auto text-white rounded-xl px-5 py-3.5 text-base lg:mx-0"
+            rightIcon={
+              <Image
+                height={14}
+                width={14}
+                alt=""
+                src="/icons/badge-basket-white.svg"
+                className="w-auto h-auto"
+              />
+            }
+          >
             Begin Shopping Experience
-            <Image
-              height={14}
-              width={14}
-              alt="Hero Button"
-              src={'/icons/badge-basket-white.svg'}
-              className="w-auto h-auto"
-            />
           </Button>
         </div>
 
-        {/* IMAGE */}
         <div className="home-hero-1-image-rapper">
-          <HeroImage src="/images/shopping-man.svg" alt="Shopping-man" />
+          <HeroImage
+            src="/images/home/shopping-man.webp"
+            alt="Man carrying colorful shopping bags"
+            priority
+            className="w-[110vw] max-w-107.5 sm:w-full"
+          />
         </div>
-      </div>
+      </section>
 
-      {/* SECOND HERO */}
-      <div className="hero-2">
-        {/* IMAGE */}
+      <section className="hero-2" aria-labelledby="home-savings-heading">
         <div className="home-hero-2-image-rapper">
-          <HeroImage src="/images/excited-woman.svg" alt="Excited woman" />
+          <HeroImage
+            src="/images/home/excited-woman.webp"
+            alt="Woman enjoying a day of shopping"
+          />
         </div>
 
-        {/* TEXT */}
         <div className="home-hero-content-rapper xl:mr-25">
           <HeroText
             align="center"
+            headingLevel="h2"
+            headingId="home-savings-heading"
             title={[
-              { text: 'Building your Dream', className: 'text-secondary-2' },
-              { text: 'Cart', className: 'text-secondary-2' },
+              { text: "Building your Dream", className: "text-secondary-2" },
+              { text: "Cart", className: "text-secondary-2" },
             ]}
             body={[
               {
                 text: "Are you eyeing that sleek gadget, a fashionable wardrobe upgrade, or a home decor makeover? We've got your back.",
-                className: 'text-black',
+                className: "text-gray-900",
               },
               {
-                text: 'With our innovative savings plan, you can turn those wishlist items into tangible treasures without breaking the bank.',
-                className: 'text-black',
+                text: "With our innovative savings plan, you can turn those wishlist items into tangible treasures without breaking the bank.",
+                className: "text-gray-900",
               },
             ]}
           />
 
-          <Button className="btn-secondary flex items-center gap-2 w-fit mx-auto lg:mx-0 py-5 px-5 rounded-xl">
+          <Button
+            href="/products"
+            variant="secondary"
+            colorScheme="brand"
+            fitContent
+            className="mx-auto text-white rounded-xl px-5 py-3.5 text-base lg:mx-0"
+            rightIcon={
+              <Image
+                height={14}
+                width={14}
+                alt="Saving button Icon"
+                src="/icons/wallet.svg"
+                className="w-auto h-auto"
+              />
+            }
+          >
             Start Saving Now
-            <Image
-              height={14}
-              width={14}
-              alt="Hero Button"
-              src={'/icons/wallet.svg'}
-              className="w-auto h-auto"
-            />
           </Button>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };

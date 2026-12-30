@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import React from 'react';
 import { Button } from '../ui/button';
 import Image from 'next/image';
@@ -38,14 +37,10 @@ export const BodyTextBlock = ({
       ? 'text-center items-center lg:text-left lg:items-start'
       : 'text-left items-start';
 
-  const buttonBase = 'btn';
-
-  const buttonVariants: Record<ButtonVariant, string> = {
-    primary: 'btn-primary',
-    secondary: 'btn-secondary',
-    tertiary:
-      'bg-primary-2 text-primary-5 hover:bg-primary-3 border border-primary-1 w-fit md:w-sm lg:w-fit btn',
-  };
+  const variant =
+    action?.variant === 'tertiary'
+      ? 'outline'
+      : action?.variant ?? 'primary';
 
   return (
     <article
@@ -64,38 +59,48 @@ export const BodyTextBlock = ({
 
       {action &&
         (action.href ? (
-          <Link
+          <Button
             href={action.href}
-            className={`btn flex-center gap-4 ${buttonBase} ${buttonVariants[action.variant || 'primary']}`}
+            variant={variant}
+            colorScheme={action.variant === 'secondary' ? 'accent' : 'brand'}
+            fitContent
+            className={action.variant === 'tertiary' ? 'md:w-sm lg:w-fit' : ''}
             aria-label={action.ariaLabel || action.label}
+            rightIcon={
+              action.icon ? (
+                <Image
+                  src={action.icon}
+                  alt=""
+                  width={12}
+                  height={12}
+                  className="h-auto w-auto"
+                />
+              ) : undefined
+            }
           >
-            <span>{action.label}</span>
-            {action.icon && (
-              <Image
-                src={action.icon}
-                alt="Icon"
-                width={12}
-                height={12}
-                className="h-auto w-auto"
-              />
-            )}
-          </Link>
+            {action.label}
+          </Button>
         ) : (
           <Button
+            variant={variant}
+            colorScheme={action.variant === 'secondary' ? 'accent' : 'brand'}
+            fitContent
+            className={action.variant === 'tertiary' ? 'md:w-sm lg:w-fit' : ''}
             onClick={action.onClick}
-            className={`btn flex-center gap-4 ${buttonVariants[action.variant || 'primary']}`}
             aria-label={action.ariaLabel || action.label}
+            rightIcon={
+              action.icon ? (
+                <Image
+                  src={action.icon}
+                  alt=""
+                  width={12}
+                  height={12}
+                  className="h-auto w-auto"
+                />
+              ) : undefined
+            }
           >
-            <span>{action.label}</span>
-            {action.icon && (
-              <Image
-                src={action.icon}
-                alt="Icon"
-                width={12}
-                height={12}
-                className="h-auto w-auto"
-              />
-            )}
+            {action.label}
           </Button>
         ))}
     </article>

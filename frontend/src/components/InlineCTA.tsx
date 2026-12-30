@@ -1,44 +1,45 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import type { MouseEventHandler } from 'react';
 
-type Props = {
+type CTAProps = {
+  text: string;
+  imageUrl: string;
+  href: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
+};
+
+type LocationDisplayProps = {
   text: string;
   imageUrl: string;
 };
 
-type LocationSelectorProps = {
-  text: string;
-  imageUrl: string;
-  imageUrl2: string;
-};
+const linkClasses =
+  'flex-center gap-1 rounded-sm text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
-export const InlineCTA2 = ({ text, imageUrl }: Props) => {
+export const InlineCTA2 = ({ text, imageUrl, href, onClick }: CTAProps) => {
   return (
-    <div className="flex-center gap-1 hover:cursor-pointer">
-      <Image src={imageUrl} alt="icon" height={18} width={18} />
-      <p className="desc-text text-xs font-medium text-black"> {text} </p>
-    </div>
+    <Link href={href} onClick={onClick} className={linkClasses}>
+      <Image src={imageUrl} alt="" aria-hidden="true" height={18} width={18} />
+      <span className="desc-text text-xs font-medium">{text}</span>
+    </Link>
   );
 };
 
-export const InlineCTA = ({ text, imageUrl }: Props) => {
+export const InlineCTA = ({ text, imageUrl, href, onClick }: CTAProps) => {
   return (
-    <div className="flex-center gap-1 hover:cursor-pointer">
-      <p className="desc-text text-xs font-medium text-black"> {text} </p>
-      <Image src={imageUrl} alt="icon" height={12} width={12} />
-    </div>
+    <Link href={href} onClick={onClick} className={linkClasses}>
+      <span className="desc-text text-xs font-medium">{text}</span>
+      <Image src={imageUrl} alt="" aria-hidden="true" height={12} width={12} />
+    </Link>
   );
 };
 
-export const LocationSelector = ({
-  text,
-  imageUrl,
-  imageUrl2,
-}: LocationSelectorProps) => {
+export const LocationDisplay = ({ text, imageUrl }: LocationDisplayProps) => {
   return (
-    <div className="flex-center gap-1 hover:cursor-pointer">
-      <Image src={imageUrl} alt="Location Icon" height={14} width={14} />
-      <p className="desc-text text-xs font-medium text-black"> {text} </p>
-      <Image src={imageUrl2} alt="arrow" height={18} width={18} />
+    <div className="flex-center gap-1 text-foreground">
+      <Image src={imageUrl} alt="" aria-hidden="true" height={14} width={14} />
+      <span className="desc-text text-xs font-medium">{text}</span>
     </div>
   );
 };

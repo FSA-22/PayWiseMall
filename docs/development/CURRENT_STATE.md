@@ -1,8 +1,8 @@
 # Pay Wise Mall — Current Project State
 
-**Last reviewed:** 18 December 2026
+**Last reviewed:** 29 December 2026
 
-This is a baseline from the uploaded repository archive. It is not a claim that the application has been built, deployed, or verified in a live environment.
+This state reflects repository files and checks observed on the date above. It is not a claim that the application has been deployed or verified in a live environment.
 
 ## Repository structure
 
@@ -13,7 +13,7 @@ This is a baseline from the uploaded repository archive. It is not a claim that 
 ## Observed technology stack
 
 ### Frontend
-- Next.js 16.2.3
+- Next.js 16.5.3
 - React 19.2.4
 - TypeScript 5.9.3 (lockfile resolution)
 - Tailwind CSS 4
@@ -26,12 +26,19 @@ This is a baseline from the uploaded repository archive. It is not a claim that 
 - TypeScript 6.0.3 (lockfile resolution)
 - Zod 4
 
-Versions above reflect the uploaded package manifests/lockfiles at inspection time; verify them against the current repository before upgrading.
+Versions above reflect package manifests/lockfiles at the last review; verify them against the current repository before upgrading.
 
 ## Observed implementation status
 
-- Frontend `src/app/` exists, but several application source directories (`components/`, `constants/`, `data/`, `lib/`, `types/`) are currently outside `src/`.
-- The public landing page has existing marketing sections; several other routes are placeholders.
+- Frontend application code is organized under `frontend/src/`, including `app/`, `components/`, `constants/`, `data/`, `lib/`, and `types/`.
+- The public Home page now has a Figma-aligned responsive implementation and page-specific SEO metadata. The Home task record describes the remaining design/data constraints.
+- `/products` is implemented from the verified screenshot with modular, visibly labelled sample cards and local search/filter controls; it is not connected to a live catalogue.
+- Shared Tailwind design tokens define the PayWise brand palette, gray/status scales, semantic light/dark surfaces, and typography. The selected local UI font remains Inter pending Aeonik assets.
+- `frontend/src/components/ui/button.tsx` is the standard reusable Button for native actions and Next.js links. It centralizes semantic variants, sizes, token-based color schemes, responsive widths, icon support, and accessible loading/disabled states; legacy global button utilities and the unused standalone IconButton have been removed.
+- `frontend/src/components/ui/card.tsx` is the shared composable Card foundation, with token-based surfaces, configurable layout/spacing/padding, media, badges, semantic section slots, and an accessible progress indicator. Product, promotion, brand, vendor, blog, About contact, and marketplace-highlight cards reuse it; category choices remain standard Buttons and the decorative testimonial frame remains specialized.
+- Header navigation now uses existing page and status-section destinations; the mobile drawer has an opaque token-based surface, a viewport-height scrim that dismisses on outside clicks, accessible modal keyboard handling, and close-on-navigation. Its close button also dismisses it. Header search submits to the existing demo catalogue filters. The cart control remains disabled until a supported cart flow exists.
+- `/about` is implemented from the supplied desktop screenshot with responsive adaptation; the separate photo/logo assets and operational contact/newsletter integrations remain outstanding.
+- `/blog` is a responsive, modular editorial preview listing based on the supplied desktop screenshot, with local search/category filters and page-specific metadata. Separate article imagery, a mobile reference, article-detail routes, and newsletter integration remain outstanding.
 - Backend currently contains a basic Express application and health endpoint.
 - Prisma schema contains initial User, Vendor, Product, Order, OrderItem, VendorStats, and NewsletterSubscriber models.
 - The inspected schema does not yet represent many planned capabilities, including savings, subscription lifecycle, richer vendor verification, payment-provider records, refunds, disputes, or audit trails.
@@ -45,4 +52,4 @@ The uploaded archive previously showed many Git working-tree modifications that 
 
 ## Verification status
 
-No dependency installation, test suite, lint run, type check, production build, database migration, or deployment is claimed by this baseline inspection. Run these checks in the working repository before relying on build or runtime assumptions.
+Home, Products, About, and Blog frontend lint, TypeScript type-checking, and production builds passed; the latest build generated the static routes and renders `/products` on demand for its search query. Blog was browser-checked at mobile, tablet, and desktop widths with no horizontal overflow; search and category filtering returned the expected previews. Products was browser-checked at mobile, tablet, and desktop widths with no horizontal overflow, and sample search/category filtering returned expected results. Header browser checks verified the mobile drawer background, focus handling, close-on-navigation, and the header search returning the expected sample result at 390px, 768px, and 1440px widths. Next.js reported that it ignored `C:\Users\DELL\package-lock.json` because it is outside the repository. No backend tests, database migration, or deployment were run.

@@ -6,7 +6,7 @@ import useEmblaCarousel, {
 } from "embla-carousel-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button, type ButtonActionProps } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -183,9 +183,9 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 function CarouselPrevious({
   className,
   variant = "outline",
-  size = "icon-sm",
+  size = "sm",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: ButtonActionProps) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
@@ -198,6 +198,7 @@ function CarouselPrevious({
         orientation === "horizontal"
           ? "top-1/2 -left-12 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+        "size-8 rounded-full p-0",
         className
       )}
       disabled={!canScrollPrev}
@@ -213,9 +214,9 @@ function CarouselPrevious({
 function CarouselNext({
   className,
   variant = "outline",
-  size = "icon-sm",
+  size = "sm",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: ButtonActionProps) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
@@ -228,6 +229,7 @@ function CarouselNext({
         orientation === "horizontal"
           ? "top-1/2 -right-12 -translate-y-1/2"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+        "size-8 rounded-full p-0",
         className
       )}
       disabled={!canScrollNext}
