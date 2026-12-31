@@ -44,7 +44,7 @@ export const BodyTextBlock = ({
 
   return (
     <article
-      className={`max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-md text-center xl:text-left  flex items-center xl:items-start flex-col gap-4 ${alignment} ${className}`}
+      className={`max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-xl text-center xl:text-left  flex items-center xl:items-start flex-col gap-6 ${alignment} ${className}`}
       aria-labelledby={title ? 'body-text-title' : undefined}
     >
       {title && (

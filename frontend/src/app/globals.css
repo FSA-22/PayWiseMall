@@ -343,8 +343,17 @@
 @utility desc-text {
   font-size: clamp(0.75rem, 0.65rem + 0.5vw, 1rem);
 }
+
 @utility header-style {
   @apply fixed top-0 left-0 z-50 w-full bg-card backdrop-blur-md transition-all duration-300;
+}
+
+@utility header-top {
+  @apply mx-auto flex max-w-7xl items-center justify-between bg-card py-3 text-card-foreground max-sm:px-6;
+}
+
+@utility header-bottom {
+  @apply mx-auto flex max-w-7xl items-center justify-between gap-2 py-3 text-card;
 }
 
 @utility hero-rapper {

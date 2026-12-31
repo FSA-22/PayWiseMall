@@ -13,7 +13,7 @@ export const TopNavbar = () => {
   const closeDrawer = useCallback(() => setOpen(false), []);
 
   return (
-    <div className="mx-auto flex max-w-6xl items-center justify-between bg-card py-3 text-card-foreground max-sm:px-6">
+    <div className="header-top">
       <div className="flex-center gap-6">
         <Link href="/" aria-label="PayWise Mall home">
           <Image

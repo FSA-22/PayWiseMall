@@ -39,7 +39,7 @@ const Home = () => {
   return (
     <main className="w-full flex flex-col mx-auto">
       <HomeHero />
-      <div className="w-full max-w-7xl space-y-8 sm:space-y-10 lg:space-y-12 mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="w-full max-w-7xl space-y-8 sm:space-y-10 lg:space-y-8 mx-auto">
         <HomeVideoSection />
         <HomeAboutUs />
         <BestSellers />

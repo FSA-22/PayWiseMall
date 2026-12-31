@@ -77,7 +77,7 @@ export const VendorCard = ({ vendor }: vendorCarProps) => {
 
   return (
     <article aria-label={`${vendor.name} storefront`} className="w-full py-1">
-      <Card className="relative h-full rounded-lg bg-muted">
+      <Card className="relative h-full rounded-lg bg-card border-0">
         <CardContent className="flex h-full flex-col gap-5 p-5">
           <div className="flex justify-end">
             <Button

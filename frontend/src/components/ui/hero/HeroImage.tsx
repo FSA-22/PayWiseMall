@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -20,11 +21,16 @@ export const HeroImage = ({
   objectFit = "contain",
 }: HeroImageProps) => {
   return (
-    <div className={cn("relative w-full", rounded && "rounded-2xl", className)}>
+    <div
+      className={cn(
+        "relative w-full aspect-4/5",
+        rounded && "rounded-2xl",
+        className,
+      )}
+    >
       <Image
         src={src}
         alt={alt}
-        loading="eager"
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 52vw"
         className={cn(

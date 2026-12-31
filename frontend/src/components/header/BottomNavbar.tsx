@@ -6,7 +6,7 @@ import { InlineCTA, InlineCTA2, LocationDisplay } from '../InlineCTA';
 export const BottomNavbar = () => {
   return (
     <div className="hidden w-full bg-primary-2 sm:block">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 py-3 text-white">
+      <div className="header-bottom">
         <div className="flex-center gap-5">
           <InlineCTA2
             text="Category"

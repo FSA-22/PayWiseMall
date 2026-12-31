@@ -1,12 +1,12 @@
-import { vendors } from '@/data/vendors';
+import { vendors } from "@/data/vendors";
 
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-} from '@/components/ui/carousel';
-import { Button } from '@/components/ui/button';
-import { VendorCard } from './VendorCard';
+} from "@/components/ui/carousel";
+import { Button } from "@/components/ui/button";
+import { VendorCard } from "./VendorCard";
 
 export const BestSellers = () => {
   return (
@@ -26,7 +26,7 @@ export const BestSellers = () => {
         <div className="block lg:hidden">
           <Carousel
             opts={{
-              align: 'start',
+              align: "start",
               dragFree: true,
             }}
             className="w-full"
@@ -35,12 +35,7 @@ export const BestSellers = () => {
               {vendors.map((vendor) => (
                 <CarouselItem
                   key={vendor.id}
-                  className="
-                    pl-4
-                    basis-[85%]
-                    sm:basis-[60%]
-                    md:basis-[45%]
-                  "
+                  className=" pl-4 basis-[85%] sm:basis-[60%] md:basis-[45%] "
                 >
                   <VendorCard vendor={vendor} />
                 </CarouselItem>
