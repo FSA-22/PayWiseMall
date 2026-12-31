@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 type TitleSegment = {
   text: string;
   className?: string; // controls color/style
@@ -10,25 +12,26 @@ type BodySegment = {
 interface HeroTextProps {
   title: TitleSegment[]; // allows multiple colored segments
   body: BodySegment[]; // supports multiple paragraphs
-  align?: 'left' | 'center';
-  headingLevel?: 'h1' | 'h2';
+  align?: "left" | "center";
+  headingLevel?: "h1" | "h2";
   headingId?: string;
 }
 
 export const HeroText = ({
   title,
   body,
-  align = 'left',
-  headingLevel = 'h1',
+  align = "left",
+  headingLevel = "h1",
   headingId,
 }: HeroTextProps) => {
   const Heading = headingLevel;
 
   return (
     <div
-      className={`space-y-4 w-full max-w-md mx-auto ${
-        align === 'center' ? 'text-center xl:text-left' : 'text-left'
-      }`}
+      className={cn(
+        "mx-auto w-full space-y-4",
+        align === "center" ? "text-center lg:text-left" : "text-left",
+      )}
     >
       <Heading
         id={headingId}
@@ -36,12 +39,12 @@ export const HeroText = ({
       >
         {title.map((segment, index) => (
           <span key={index} className={segment.className}>
-            {segment.text}{' '}
+            {segment.text}{" "}
           </span>
         ))}
       </Heading>
 
-      <div className="space-y-3 text-xs font-normal sm:text-base lg:text-display-xs">
+      <div className="space-y-3 text-xs font-normal  sm:text-base lg:text-display-xs">
         {body.map((paragraph, index) => (
           <p key={index} className={paragraph.className}>
             {paragraph.text}

@@ -325,33 +325,34 @@
 @utility header {
   @apply fixed top-0 left-0 right-0 z-50 flex h-18 items-center justify-around backdrop-blur-md;
 }
-
 @utility hero-title-style {
-  @apply text-display-lg font-medium tracking-tight;
+  @apply font-medium tracking-tight;
+  font-size: clamp(2.25rem, 1.25rem + 3.5vw, 4.5rem);
 }
 
 @utility title-text {
-  @apply text-display-xs font-medium tracking-tight sm:text-display-md;
+  @apply font-medium tracking-tight;
+  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3rem);
 }
 
 @utility sub-title-text {
-  @apply text-xl font-semibold sm:text-2xl;
+  @apply font-semibold;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem);
 }
 
 @utility desc-text {
-  @apply text-para-xs sm:text-para-sm md:text-para-md;
+  font-size: clamp(0.75rem, 0.65rem + 0.5vw, 1rem);
 }
-
 @utility header-style {
   @apply fixed top-0 left-0 z-50 w-full bg-card backdrop-blur-md transition-all duration-300;
 }
 
 @utility hero-rapper {
-  @apply relative mt-16 min-h-screen w-full overflow-hidden bg-primary-5 pt-10;
+  @apply relative mt-16 pt-18 lg:p-0 w-full overflow-visible bg-primary;
 }
 
 @utility hero-1 {
-  @apply flex flex-col space-y-8 px-4 py-12 md:gap-10 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10 xl:ml-52 xl:h-[84vh];
+  @apply z-10 flex flex-col items-center  lg:flex-row  lg:justify-between lg:pl-16 lg:gap-4 xl:ml-52 lg:h-[84vh];
 }
 
 @utility home-hero-content-rapper {
@@ -359,15 +360,20 @@
 }
 
 @utility home-hero-1-image-rapper {
-  @apply relative flex w-full justify-center  lg:w-1/2 xl:absolute xl:-top-65 xl:right-0 xl:h-full xl:w-2xl;
+  @apply relative flex w-full justify-end
+    lg:w-1/2
+    xl:absolute top-12 md:top-11 lg:top-3.5 xl:-top-12 xl:right-0 xl:h-auto xl:w-[44vw];
+}
+@utility home-hero-2-image-rapper {
+  @apply relative z-20 -mt-20 flex w-full justify-center
+    md:-mt-28 md:h-100
+    lg:w-1/2
+    xl:absolute xl:-top-32 xl:left-10 xl:mt-0
+    xl:h-[calc(100%+8rem)] xl:w-2xl;
 }
 
 @utility hero-2 {
-  @apply relative flex w-full flex-col space-y-8 bg-primary-2 px-4 py-12 md:gap-10 md:px-8 lg:flex-row lg:items-center lg:justify-end lg:gap-10 xl:h-[68vh];
-}
-
-@utility home-hero-2-image-rapper {
-  @apply relative flex w-full justify-center md:h-100 lg:w-1/2 xl:absolute xl:top-0 xl:left-20 xl:h-full xl:w-3xl;
+  @apply relative z-20 flex w-full flex-col space-y-8 bg-primary-2 px-4 py-12 md:gap-10 md:px-8 lg:flex-row lg:items-center lg:justify-end lg:gap-10 xl:min-h-[68vh];
 }
 
 @utility input-error {

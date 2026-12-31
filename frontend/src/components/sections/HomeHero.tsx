@@ -7,10 +7,10 @@ export const HomeHero = () => {
   return (
     <div className="hero-rapper">
       <section
-        className="hero-1 space-y-12 pt-17 md:space-y-0 lg:space-y-0 lg:pt-12"
+        className="hero-1 overflow-visible pt-12"
         aria-labelledby="home-hero-heading"
       >
-        <div className="home-hero-content-rapper space-y-6">
+        <div className="home-hero-content-rapper">
           <HeroText
             align="center"
             headingId="home-hero-heading"
@@ -33,7 +33,6 @@ export const HomeHero = () => {
           <Button
             href="/products"
             variant="secondary"
-            // colorScheme="brand"
             fitContent
             className="mx-auto text-card rounded-xl px-5 py-3.5 text-base lg:mx-0"
             rightIcon={
@@ -51,12 +50,11 @@ export const HomeHero = () => {
           </Button>
         </div>
 
-        <div className="home-hero-1-image-rapper  pt-40">
+        <div className="home-hero-1-image-rapper">
           <HeroImage
             src="/images/home/shopping-man.webp"
             alt="Man carrying colorful shopping bags"
-            priority
-            className="w-[110vw] max-w-107.5 sm:w-full"
+            className="aspect-4/5 w-full max-w-107.5 xl:aspect-4/5 xl:w-[115%] xl:max-w-none "
           />
         </div>
       </section>
@@ -66,6 +64,8 @@ export const HomeHero = () => {
           <HeroImage
             src="/images/home/excited-woman.webp"
             alt="Woman enjoying a day of shopping"
+            // objectFit="cover"
+            className=" aspect-4/5  w-full max-w-107.5 xl:aspect-4/5 xl:w-[115%] xl:max-w-none "
           />
         </div>
 
